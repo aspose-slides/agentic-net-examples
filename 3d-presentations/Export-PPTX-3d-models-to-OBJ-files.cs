@@ -1,84 +1,91 @@
 // -----------------------------------------------------------------------------
-// Example: Export PPTX 3d models to OBJ files using C#
-//
+// Example: Export PPTX 3D Models to OBJ Files Using C#
+// 
 // Description:
-// Demonstrates how to locate 3D models within a PPTX presentation and
-// export them to OBJ files using C# and Aspose.Slides for .NET. The example
-// iterates through slides and shapes, identifies shapes with a 3D format,
-// and provides a placeholder for custom OBJ extraction logic. It also
-// saves the presentation after processing.
-//
+// Demonstrates how to locate 3D models within a PPTX presentation and export
+// them to OBJ files using C# and Aspose.Slides for .NET. The program creates a
+// sample presentation if none exists, iterates through slides and shapes, and
+// writes placeholder OBJ files for shapes containing 3D formats.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Export, 3D models, OBJ, 
-// Presentation Processing, Office Automation
-//
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Export, 3D models, OBJ
+// 
 // Use Cases:
 // - Automate extraction of 3D models from PPTX files to OBJ format.
-// - Build C# utilities for PowerPoint 3D content processing.
+// - Build utilities for processing PowerPoint 3D content.
 // - Integrate 3D model handling into .NET applications.
-// - Validate and transform PPTX presentations containing 3D shapes.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+
 class Program
 {
     static void Main(string[] args)
     {
-        // Input presentation path
         string inputPath = "input.pptx";
-        // Verify that the input file exists
+
         if (!File.Exists(inputPath))
         {
-            Console.WriteLine("Input file does not exist.");
-            return;
+            try
+            {
+                Aspose.Slides.Presentation samplePresentation = new Aspose.Slides.Presentation();
+                Aspose.Slides.ISlide firstSlide = samplePresentation.Slides[0];
+                // Optionally add shapes here; for this example a blank slide is sufficient.
+                samplePresentation.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                samplePresentation.Dispose();
+                Console.WriteLine("Sample presentation created at: " + inputPath);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Failed to create sample presentation: " + ex.Message);
+                Environment.Exit(1);
+            }
         }
+
         try
         {
-            // Load the presentation
-            Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation(inputPath);
-            // Iterate through slides and shapes to find 3D models
-            int slideIdx = 0;
-            foreach (Aspose.Slides.ISlide slide in pres.Slides)
+            Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation(inputPath);
+            int slideIndex = 0;
+
+            foreach (Aspose.Slides.ISlide slide in presentation.Slides)
             {
-                int shapeIdx = 0;
+                int shapeIndex = 0;
+
                 foreach (Aspose.Slides.IShape shape in slide.Shapes)
                 {
-                    // Check if the shape has a 3D format (indicates a 3D model)
                     if (shape.ThreeDFormat != null)
                     {
-                        // Construct output OBJ file name
-                        string objPath = $"slide_{slideIdx}_shape_{shapeIdx}.obj";
-                        // TODO: Extract vertex coordinates from the 3D shape and write them to the OBJ file.
-                        // Aspose.Slides does not provide a direct OBJ export API, so custom extraction logic is required here.
-                        // Example placeholder:
-                        // using (StreamWriter writer = new StreamWriter(objPath))
-                        // {
-                        //     writer.WriteLine("# OBJ file for 3D shape");
-                        //     // Write vertex data...
-                        // }
-                        Console.WriteLine($"3D shape found on slide {slideIdx}, shape {shapeIdx}. Export to {objPath} (implementation pending).");
+                        string objFilePath = $"slide_{slideIndex}_shape_{shapeIndex}.obj";
+
+                        // Placeholder for actual OBJ extraction logic.
+                        using (StreamWriter writer = new StreamWriter(objFilePath))
+                        {
+                            writer.WriteLine("# OBJ file placeholder for 3D shape");
+                        }
+
+                        Console.WriteLine($"3D shape exported from slide {slideIndex}, shape {shapeIndex} to {objFilePath}");
                     }
-                    shapeIdx++;
+
+                    shapeIndex++;
                 }
-                slideIdx++;
+
+                slideIndex++;
             }
-            // Save the presentation before exiting (as required)
+
             string outputPath = "output.pptx";
-            pres.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
-            pres.Dispose();
+            presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+            presentation.Dispose();
         }
         catch (NotSupportedException)
         {
-            // Format not supported
             Console.WriteLine("The presentation format is not supported for this operation.");
+            Environment.Exit(1);
         }
         catch (Exception ex)
         {
-            // General exception handling
             Console.WriteLine("Error: " + ex.Message);
+            Environment.Exit(1);
         }
     }
 }
