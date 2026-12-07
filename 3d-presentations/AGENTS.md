@@ -14,7 +14,39 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 name: 3d-presentations
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -46,7 +78,39 @@ description: C# examples for 3d-presentations using Aspose.Slides for .NET
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 language: csharp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -78,6 +142,22 @@ framework: net10.0
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 parent: ../agents.md
 
 
@@ -94,7 +174,55 @@ parent: ../agents.md
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -158,7 +286,71 @@ parent: ../agents.md
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Persona
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -206,7 +398,55 @@ You are a C# developer specializing in PowerPoint processing using Aspose.Slides
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 working within the **3d-presentations** category.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -270,6 +510,38 @@ working within the **3d-presentations** category.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - This folder contains examples for **3d-presentations**
 
 
@@ -286,7 +558,55 @@ working within the **3d-presentations** category.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Files are standalone `.cs` examples stored directly in this folder.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -350,18 +670,85 @@ working within the **3d-presentations** category.
 
 
 
-Verified with version: 26.11.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Verified with version: 26.12.0
 Total files: 29
 
 - `using System;` (29/29 files)
-- `using Aspose.Slides.Export;` (29/29 files)
 - `using System.IO;` (27/29 files)
-- `using Aspose.Slides;` (26/29 files)
-- `using System.Drawing;` (2/29 files)
+- `using Aspose.Slides.Export;` (14/29 files)
+- `using Aspose.Slides;` (13/29 files)
+- `using System.Drawing;` (3/29 files)
 - `using Aspose.Slides.Animation;` (2/29 files)
 - `using Aspose.Slides.DOM.Ole;` (1/29 files)
+- `using System.Drawing.Imaging;` (1/29 files)
+- `using System.Collections.Generic;` (1/29 files)
+- `using System.Reflection;` (1/29 files)
 
 ## Files in this folder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -457,9 +844,73 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Total examples: 29
 
 ## Key API Surface
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -507,7 +958,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Export`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -539,7 +1022,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.ISlide`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -571,7 +1086,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.IShape`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -603,7 +1150,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.PptUnsupportedFormatException`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -635,7 +1214,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.FillType.Solid`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -667,7 +1278,39 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.IAutoShape`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -699,6 +1342,22 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.ShapeType.Rectangle`
 
 
@@ -715,7 +1374,55 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.MaterialPresetType.Plastic`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -779,7 +1486,71 @@ Total files: 29
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Most examples follow a pattern similar to:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -827,7 +1598,39 @@ Most examples follow a pattern similar to:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 using (Presentation pres = new Presentation("input.pptx"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -859,7 +1662,39 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // operations
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -891,6 +1726,22 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 
@@ -907,7 +1758,55 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -971,6 +1870,38 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Load presentations using `new Presentation("file.pptx")`.
 
 
@@ -987,7 +1918,39 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Modify slides through the `Slides` collection.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1035,6 +1998,38 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- AUTOGENERATED:START -->
 
 
@@ -1051,7 +2046,39 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Updated: 2026-04-06
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1099,6 +2126,38 @@ Updated: 2026-04-06
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- SEO-FAQ:BEGIN -->
 
 
@@ -1115,7 +2174,55 @@ Updated: 2026-04-06
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Developer FAQ for Coding Agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1179,7 +2286,55 @@ Use these Q&A entries when selecting examples from `3d-presentations` for user p
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I convert PowerPoint PPTX files to PDF, HTML, SVG, PNG, or JPEG in C#?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1227,7 +2382,55 @@ Use the conversion and export examples to load a `Presentation`, configure forma
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I add, clone, reorder, or remove PowerPoint slides in .NET?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1275,7 +2478,55 @@ Use slide management examples to work with `ISlide`, slide collections, layouts,
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I edit PowerPoint shapes, text, tables, or SmartArt in C#?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1323,7 +2574,55 @@ Use the shape, text, table, and SmartArt examples to locate shapes on a slide, c
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I add or inspect PowerPoint animations in C#?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1371,7 +2670,55 @@ Use animation examples to work with slide timelines, animation sequences, effect
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I extract presentation metadata, comments, notes, tags, VBA, or security information?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1419,7 +2766,55 @@ Use the inspection and management examples to access document properties, commen
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I use Aspose.Slides for .NET for 3d presentations in C#?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1467,7 +2862,55 @@ Use the `3d-presentations` examples to find standalone C# patterns for 3d presen
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- SEO-FAQ:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
