@@ -3,72 +3,85 @@
 //
 // Description:
 // Demonstrates how to extract basic PPTX metadata such as author and creation
-// date and log the information using C# and Aspose.Slides for .NET. The example
-// loads a presentation, reads document properties, writes them to the console,
-// and saves a copy of the presentation. This pattern can be used to automate
-// metadata extraction, validation, or logging in PowerPoint processing workflows.
+// date using Aspose.Slides for .NET, logs the information to the console, and
+// saves a copy of the presentation. This can be used to automate metadata
+// extraction and validation in PowerPoint processing workflows.
 //
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Extract, Metadata, Document
-// Properties, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Extract, Metadata, Document Properties
 //
 // Use Cases:
 // - Automate extraction of PPTX author and creation time.
-// - Build C# tools for logging PowerPoint presentation metadata.
-// - Validate presentation properties before publishing or integration.
-// - Generate copies of presentations while preserving original metadata.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Build tools for logging PowerPoint presentation metadata.
+// - Validate presentation properties before publishing.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
-namespace Extract3DMetadata
+
+namespace ExtractPptxMetadata
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // Determine input file path
             string inputPath = args.Length > 0 ? args[0] : "input.pptx";
-            // Check if the file exists
+
             if (!File.Exists(inputPath))
             {
-                Console.WriteLine("File does not exist: " + inputPath);
-                return;
+                try
+                {
+                    using (Aspose.Slides.Presentation samplePres = new Aspose.Slides.Presentation())
+                    {
+                        samplePres.DocumentProperties.Author = "Sample Author";
+                        samplePres.DocumentProperties.Title = "Sample Presentation";
+                        samplePres.DocumentProperties.CreatedTime = DateTime.Now;
+                        samplePres.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                        Console.WriteLine("Sample presentation created: " + inputPath);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Failed to create sample presentation: " + ex.Message);
+                    Environment.Exit(1);
+                }
             }
+
             try
             {
-                // Load the presentation
-                using (Presentation presentation = new Presentation(inputPath))
+                using (Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation(inputPath))
                 {
-                    // Access document properties
-                    IDocumentProperties properties = presentation.DocumentProperties;
-                    // Log author and creation date
+                    Aspose.Slides.IDocumentProperties properties = presentation.DocumentProperties;
                     Console.WriteLine("Author: " + properties.Author);
+                    Console.WriteLine("Title: " + properties.Title);
                     Console.WriteLine("Created Time (UTC): " + properties.CreatedTime.ToUniversalTime());
-                    // Save the presentation before exiting (no changes made)
+                    Console.WriteLine("Last Saved Time (UTC): " + properties.LastSavedTime.ToUniversalTime());
+
                     string outputPath = Path.Combine(
                         Path.GetDirectoryName(inputPath) ?? "",
                         Path.GetFileNameWithoutExtension(inputPath) + "_out.pptx");
-                    presentation.Save(outputPath, SaveFormat.Pptx);
+
+                    presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    Console.WriteLine("Presentation saved as: " + outputPath);
                 }
             }
-            catch (PptxUnsupportedFormatException)
+            catch (Aspose.Slides.PptxUnsupportedFormatException)
             {
-                // Format not supported for PPTX files
                 Console.WriteLine("The file format is not supported (PPTX).");
+                Environment.Exit(1);
             }
-            catch (PptUnsupportedFormatException)
+            catch (Aspose.Slides.PptUnsupportedFormatException)
             {
-                // Format not supported for PPT files
                 Console.WriteLine("The file format is not supported (PPT).");
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
-                // General exception handling
                 Console.WriteLine("An error occurred: " + ex.Message);
+                Environment.Exit(1);
             }
+
+            Environment.Exit(0);
         }
     }
 }
