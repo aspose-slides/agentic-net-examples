@@ -1,78 +1,88 @@
 // -----------------------------------------------------------------------------
-// Example: Export PPTX 3D HTML5 WebGL using C#
-//
+// Example: Export PPTX 3D Content to HTML5 WebGL using C#
+// 
 // Description:
-// Demonstrates how to export a PPTX file containing 3D content to an HTML5
-// WebGL representation using C# and Aspose.Slides for .NET. The example shows
-// the required presentation-processing steps for PowerPoint files and
-// produces the requested output in a standalone console application. Developers
-// can use this pattern to automate PPTX workflows, validate results, or integrate
-// presentation logic into .NET applications.
-//
+// Demonstrates how to export a PowerPoint PPTX file that may contain 3D objects
+// to an HTML5 WebGL representation using Aspose.Slides for .NET. The program
+// creates a sample PPTX if none exists, configures HTML5 export options, and
+// saves the result as a standalone HTML file.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Export, Html5, WebGL, 3D, 
-// Presentation Processing, Office Automation
-//
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Export, HTML5, WebGL, 3D
+// 
 // Use Cases:
-// - Automate export of PPTX 3D presentations to HTML5 WebGL.
-// - Build C# tools for PowerPoint presentation processing with 3D content.
-// - Generate or transform PPTX files in .NET applications while preserving 3D models.
-// - Validate presentation workflows before publishing or integration.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate conversion of 3D‑enabled presentations to web‑ready HTML5.
+// - Integrate PPTX to HTML5 export into CI pipelines or server‑side services.
+// - Generate preview files for PowerPoint content without requiring Office.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+
 namespace Html5ExportExample
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // Input and output paths
             string inputPath = "input.pptx";
             string outputDirectory = "output";
             string outputHtmlPath = Path.Combine(outputDirectory, "presentation.html");
-            // Verify input file exists
+
+            // Ensure input file exists; create a simple sample if missing.
             if (!File.Exists(inputPath))
             {
-                Console.WriteLine("Input file does not exist: " + inputPath);
-                return;
+                try
+                {
+                    Aspose.Slides.Presentation samplePresentation = new Aspose.Slides.Presentation();
+                    Aspose.Slides.ISlide sampleSlide = samplePresentation.Slides.AddEmptySlide(samplePresentation.Slides[0].LayoutSlide);
+                    Aspose.Slides.IAutoShape sampleShape = (Aspose.Slides.IAutoShape)sampleSlide.Shapes.AddAutoShape(Aspose.Slides.ShapeType.Rectangle, 50, 50, 400, 200);
+                    sampleShape.TextFrame.Text = "Sample slide created by example.";
+                    samplePresentation.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    samplePresentation.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Failed to create sample PPTX: " + ex.Message);
+                    Environment.Exit(1);
+                }
             }
-            // Ensure output directory exists
+
+            // Ensure output directory exists.
             if (!Directory.Exists(outputDirectory))
             {
-                Directory.CreateDirectory(outputDirectory);
+                try
+                {
+                    Directory.CreateDirectory(outputDirectory);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Failed to create output directory: " + ex.Message);
+                    Environment.Exit(1);
+                }
             }
+
             try
             {
-                // Load presentation
-                Presentation presentation = new Presentation(inputPath);
-                // Configure HTML5 export options
-                Html5Options html5Options = new Html5Options()
-                {
-                    // Embed images into the HTML file
-                    EmbedImages = true,
-                    // Specify where external resources (e.g., 3D model files) should be stored
-                    OutputPath = outputDirectory,
-                    // Note: Aspose.Slides renders 3D models using WebGL automatically when exporting to HTML5
-                };
-                // Save as HTML5
-                presentation.Save(outputHtmlPath, SaveFormat.Html5, html5Options);
-                // Dispose presentation
+                Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation(inputPath);
+                Aspose.Slides.Export.Html5Options html5Options = new Aspose.Slides.Export.Html5Options();
+                html5Options.EmbedImages = true;
+                html5Options.OutputPath = outputDirectory;
+
+                presentation.Save(outputHtmlPath, Aspose.Slides.Export.SaveFormat.Html5, html5Options);
                 presentation.Dispose();
+
                 Console.WriteLine("Presentation exported successfully to: " + outputHtmlPath);
             }
             catch (NotSupportedException)
             {
-                // Format not supported
                 Console.WriteLine("The provided file format is not supported for conversion.");
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
-                // Handle other exceptions (e.g., external URL issues)
-                Console.WriteLine("An error occurred: " + ex.Message);
+                Console.WriteLine("An error occurred during export: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }
