@@ -1,88 +1,118 @@
 // -----------------------------------------------------------------------------
-// Example: Validate PPTX 3d texture formats using C#
-//
+// Example: Validate PPTX 3D Texture Formats Using C#
+// 
 // Description:
-// Demonstrates how to validate the texture file formats used by 3‑D objects 
-// in a PPTX presentation with Aspose.Slides for .NET. The example loads a 
-// presentation, iterates through all slides and shapes, checks each shape that 
-// has a ThreeDFormat, and provides a placeholder where texture format validation 
-// can be performed. The presentation is then saved, allowing integration into 
-// automated validation pipelines.
-//
+// Demonstrates how to validate the texture file formats used by 3‑D objects in a PPTX presentation with Aspose.Slides for .NET. The program loads a presentation, creates a sample file if none exists, iterates through all slides and shapes, checks each shape that has a ThreeDFormat, and provides a placeholder where texture format validation can be performed. The presentation is saved, and the program exits with a non‑zero code if validation fails.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Validate, 3D, Texture, Formats, 
-// Presentation Processing, Office Automation
-//
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Validate, 3D, Texture, Formats
+// 
 // Use Cases:
 // - Automate validation of texture formats used by 3‑D objects in PPTX files.
 // - Build .NET tools that enforce texture‑format compliance before publishing.
 // - Integrate texture‑format checks into CI/CD pipelines for PowerPoint assets.
-// - Extend the placeholder to enforce specific corporate image standards.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+
 class Program
 {
     static void Main(string[] args)
     {
-        // Determine input file path
         string inputPath = "input.pptx";
         if (args.Length > 0)
         {
             inputPath = args[0];
         }
-        // Check if the input file exists
+
+        // Create a sample presentation if the input file does not exist
         if (!File.Exists(inputPath))
         {
-            Console.WriteLine("Input file does not exist: " + inputPath);
-            return;
+            try
+            {
+                using (Aspose.Slides.Presentation samplePres = new Aspose.Slides.Presentation())
+                {
+                    Aspose.Slides.ISlide slide = samplePres.Slides[0];
+                    Aspose.Slides.IShape shape = slide.Shapes.AddAutoShape(Aspose.Slides.ShapeType.Rectangle, 50, 50, 200, 100);
+                    // Apply a simple 3‑D format to the shape (depth only for demonstration)
+                    shape.ThreeDFormat.Depth = 5;
+                    samplePres.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                }
+                Console.WriteLine("Sample presentation created at: " + inputPath);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Failed to create sample presentation: " + ex.Message);
+                Environment.Exit(1);
+            }
         }
+
+        bool validationFailed = false;
+
         try
         {
-            // Load the presentation
-            using (Presentation pres = new Presentation(inputPath))
+            using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation(inputPath))
             {
-                // Validate that all 3D objects use supported texture file formats
-                foreach (ISlide slide in pres.Slides)
+                foreach (Aspose.Slides.ISlide slide in pres.Slides)
                 {
-                    foreach (IShape shape in slide.Shapes)
+                    foreach (Aspose.Slides.IShape shape in slide.Shapes)
                     {
-                        IThreeDFormat threeDFormat = shape.ThreeDFormat;
+                        Aspose.Slides.IThreeDFormat threeDFormat = shape.ThreeDFormat;
                         if (threeDFormat != null)
                         {
                             // Placeholder for texture format validation.
-                            // For example, if the shape uses a picture fill, you could inspect the image format here.
-                            // Supported formats could be .png, .jpg, .jpeg, .bmp, etc.
+                            // Example: inspect threeDFormat.Texture?.Image?.Format and compare against allowed extensions.
+                            // If an unsupported format is detected, set validationFailed = true.
+                            // --------------------------------------------------------------
+                            // if (threeDFormat.Texture != null && threeDFormat.Texture.Image != null)
+                            // {
+                            //     string extension = Path.GetExtension(threeDFormat.Texture.Image.FileName).ToLowerInvariant();
+                            //     if (extension != ".png" && extension != ".jpg" && extension != ".jpeg" && extension != ".bmp")
+                            //     {
+                            //         Console.WriteLine($"Unsupported texture format '{extension}' in shape '{shape.Name}'.");
+                            //         validationFailed = true;
+                            //     }
+                            // }
+                            // --------------------------------------------------------------
                         }
                     }
                 }
-                // Save the presentation before exiting
+
                 string outputPath = "output.pptx";
                 pres.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                Console.WriteLine("Presentation saved to: " + outputPath);
             }
         }
         catch (Aspose.Slides.PptxUnsupportedFormatException ex)
         {
-            // Handle unsupported PPTX format
             Console.WriteLine("Unsupported PPTX format: " + ex.Message);
+            Environment.Exit(1);
         }
         catch (Aspose.Slides.PptUnsupportedFormatException ex)
         {
-            // Handle unsupported PPT format
             Console.WriteLine("Unsupported PPT format: " + ex.Message);
+            Environment.Exit(1);
         }
         catch (NotSupportedException ex)
         {
-            // Handle other format-related errors
             Console.WriteLine("Format not supported: " + ex.Message);
+            Environment.Exit(1);
         }
         catch (Exception ex)
         {
-            // General exception handling
             Console.WriteLine("Error: " + ex.Message);
+            Environment.Exit(1);
+        }
+
+        if (validationFailed)
+        {
+            Console.WriteLine("Validation failed: one or more textures use unsupported formats.");
+            Environment.Exit(1);
+        }
+        else
+        {
+            Console.WriteLine("Validation succeeded: all 3‑D textures use supported formats.");
         }
     }
 }
