@@ -1,78 +1,106 @@
 // -----------------------------------------------------------------------------
-// Example: Check PPTX 3D shapes have names using C#
+// Example: Validate and Assign Names to 3D Shapes in PPTX
 //
 // Description:
-// Demonstrates how to verify that all 3‑D shapes in a PPTX file have non‑empty
-// names using C# and Aspose.Slides for .NET. The example iterates through each
-// slide and shape, assigns a default name to any 3‑D shape lacking one, and
-// saves the validated presentation. This pattern can be used to ensure proper
-// naming of 3‑D objects before further processing or publishing.
+// This console program checks all 3‑D shapes in a PPTX file for non‑empty names,
+// assigns a default name to any unnamed 3‑D shape, and saves the validated
+// presentation. It creates a sample PPTX with an unnamed 3‑D shape if the input
+// file is missing, demonstrating the validation workflow using Aspose.Slides for .NET.
 //
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Check, Pptx, Shapes, Have, Names,
-// 3D, Validation, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, 3D shapes, shape naming, validation
 //
 // Use Cases:
-// - Validate that 3‑D shapes in a presentation have names.
-// - Automatically assign default names to unnamed 3‑D shapes.
-// - Prepare PPTX files for downstream automation or publishing.
-// - Integrate shape‑name validation into .NET PowerPoint processing tools.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Ensure all 3‑D objects in a presentation have identifiable names before publishing.
+// - Automate naming of unnamed 3‑D shapes for downstream processing.
+// - Integrate shape‑name validation into .NET PowerPoint automation pipelines.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+
 namespace Validate3DShapeNames
 {
     class Program
     {
         static void Main()
         {
-            // Input and output file paths
             string inputPath = "input.pptx";
             string outputPath = "output_validated.pptx";
-            // Verify that the input file exists
+            int exitCode = 0;
+
+            // Create a sample presentation with an unnamed 3D shape if input does not exist
+            if (!File.Exists(inputPath))
+            {
+                try
+                {
+                    Aspose.Slides.Presentation samplePresentation = new Aspose.Slides.Presentation();
+                    Aspose.Slides.ISlide sampleSlide = samplePresentation.Slides[0];
+                    Aspose.Slides.IAutoShape threeDShape = (Aspose.Slides.IAutoShape)sampleSlide.Shapes.AddAutoShape(
+                        Aspose.Slides.ShapeType.Rectangle, 50, 50, 200, 100);
+                    // Apply simple 3D formatting to ensure ThreeDFormat is not null
+                    threeDShape.ThreeDFormat.Depth = 5;
+                    // Leave the Name property empty to simulate missing name
+                    threeDShape.Name = "";
+                    samplePresentation.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    samplePresentation.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Failed to create sample input file: " + ex.Message);
+                    Environment.Exit(1);
+                }
+            }
+
+            // Verify that the input file now exists
             if (!File.Exists(inputPath))
             {
                 Console.WriteLine("Input file does not exist.");
-                return;
+                Environment.Exit(1);
             }
-            // Load the presentation
-            Presentation presentation = null;
+
+            Aspose.Slides.Presentation presentation = null;
             try
             {
-                presentation = new Presentation(inputPath);
+                presentation = new Aspose.Slides.Presentation(inputPath);
             }
             catch (Exception ex)
             {
-                // Handle unsupported format or loading errors
                 Console.WriteLine("Failed to load presentation: " + ex.Message);
-                // Format not supported
-                return;
+                Environment.Exit(1);
             }
-            // Iterate through all slides and shapes
+
+            // Iterate through slides and shapes to validate 3D shape names
             for (int slideIndex = 0; slideIndex < presentation.Slides.Count; slideIndex++)
             {
-                ISlide slide = presentation.Slides[slideIndex];
+                Aspose.Slides.ISlide slide = presentation.Slides[slideIndex];
                 for (int shapeIndex = 0; shapeIndex < slide.Shapes.Count; shapeIndex++)
                 {
-                    IShape shape = slide.Shapes[shapeIndex];
-                    // Check if the shape has 3‑D formatting
+                    Aspose.Slides.IShape shape = slide.Shapes[shapeIndex];
                     if (shape.ThreeDFormat != null)
                     {
-                        // Validate that the shape name is not empty
                         if (string.IsNullOrEmpty(shape.Name))
                         {
-                            Console.WriteLine($"3D shape on slide {slideIndex + 1}, index {shapeIndex} has an empty name. Assigning a default name.");
-                            shape.Name = $"3DShape_{slideIndex + 1}_{shapeIndex}";
+                            string defaultName = "3DShape_" + (slideIndex + 1) + "_" + (shapeIndex + 1);
+                            Console.WriteLine("Assigning default name to unnamed 3D shape on slide " + (slideIndex + 1) + ": " + defaultName);
+                            shape.Name = defaultName;
                         }
                     }
                 }
             }
-            // Save the presentation before exiting
-            presentation.Save(outputPath, SaveFormat.Pptx);
+
+            try
+            {
+                presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Failed to save validated presentation: " + ex.Message);
+                exitCode = 1;
+            }
+
             presentation.Dispose();
+            Environment.Exit(exitCode);
         }
     }
 }
