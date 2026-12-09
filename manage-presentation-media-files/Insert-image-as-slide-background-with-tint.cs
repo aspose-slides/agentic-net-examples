@@ -2,29 +2,21 @@
 // Example: Insert image as slide background with tint using C#
 //
 // Description:
-// Demonstrates how to set an image as the background of a slide and apply a
-// semi‑transparent color tint overlay using Aspose.Slides for .NET. The example
-// creates a new presentation, adds a background picture, overlays a 50%
-// transparent blue rectangle to achieve the tint effect, and saves the result.
-// This pattern can be used to programmatically style slides with tinted
-// backgrounds in .NET applications.
+// Demonstrates how to set an image as the background of a PowerPoint slide and apply a semi‑transparent blue tint overlay using Aspose.Slides for .NET. The program creates a presentation, ensures a sample background image exists, applies it, adds a 50% transparent blue rectangle, and saves the PPTX file.
 //
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Insert, Image, Slide, 
-// Background, Tint, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Insert image background, Tint, Slide styling
 //
 // Use Cases:
-// - Automate adding a tinted image background to PowerPoint slides.
-// - Build C# utilities for customizing slide appearance with color overlays.
-// - Generate or modify PPTX files with branded background styles in .NET.
-// - Validate visual presentation workflows before publishing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate adding branded tinted backgrounds to presentations.
+// - Generate slide decks with consistent visual themes programmatically.
+// - Prepare PPTX files for marketing or reporting with custom background effects.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
 using System.Drawing;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+using System.Drawing.Imaging;
 
 namespace InsertImageBackgroundWithTint
 {
@@ -32,54 +24,66 @@ namespace InsertImageBackgroundWithTint
     {
         static void Main(string[] args)
         {
-            // Path to the background image file
             string imagePath = "background.jpg";
 
-            // Verify that the image file exists
+            // Ensure sample background image exists
             if (!File.Exists(imagePath))
             {
-                Console.WriteLine("Error: Image file not found at path: " + imagePath);
-                return;
+                try
+                {
+                    using (Bitmap bmp = new Bitmap(800, 600))
+                    {
+                        using (Graphics g = Graphics.FromImage(bmp))
+                        {
+                            g.Clear(Color.LightGray);
+                        }
+                        bmp.Save(imagePath, ImageFormat.Jpeg);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error creating sample image: " + ex.Message);
+                    Environment.Exit(1);
+                }
             }
 
             try
             {
-                // Create a new presentation
-                using (Presentation pres = new Presentation())
+                using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation())
                 {
-                    // Load image bytes and add to the presentation's image collection
                     byte[] imageBytes = File.ReadAllBytes(imagePath);
-                    IPPImage backgroundImage = pres.Images.AddImage(imageBytes);
+                    Aspose.Slides.IPPImage backgroundImage = pres.Images.AddImage(imageBytes);
 
-                    // Configure the first slide's background to use the image
-                    IBackground slideBackground = pres.Slides[0].Background;
-                    slideBackground.Type = BackgroundType.OwnBackground;
-                    slideBackground.FillFormat.FillType = FillType.Picture;
-                    slideBackground.FillFormat.PictureFillFormat.PictureFillMode = PictureFillMode.Stretch;
+                    Aspose.Slides.IBackground slideBackground = pres.Slides[0].Background;
+                    slideBackground.Type = Aspose.Slides.BackgroundType.OwnBackground;
+                    slideBackground.FillFormat.FillType = Aspose.Slides.FillType.Picture;
+                    slideBackground.FillFormat.PictureFillFormat.PictureFillMode = Aspose.Slides.PictureFillMode.Stretch;
                     slideBackground.FillFormat.PictureFillFormat.Picture.Image = backgroundImage;
 
-                    // Add a semi‑transparent overlay rectangle covering the whole slide
                     float slideWidth = pres.SlideSize.Size.Width;
                     float slideHeight = pres.SlideSize.Size.Height;
-                    IShape overlayShape = pres.Slides[0].Shapes.AddAutoShape(
-                        ShapeType.Rectangle, 0, 0, slideWidth, slideHeight);
-                    overlayShape.FillFormat.FillType = FillType.Solid;
-                    // 50% transparent blue overlay
+
+                    Aspose.Slides.IShape overlayShape = pres.Slides[0].Shapes.AddAutoShape(
+                        Aspose.Slides.ShapeType.Rectangle, 0, 0, slideWidth, slideHeight);
+                    overlayShape.FillFormat.FillType = Aspose.Slides.FillType.Solid;
                     overlayShape.FillFormat.SolidFillColor.Color = Color.FromArgb(128, Color.Blue);
 
-                    // Save the presentation
-                    pres.Save("OutputWithBackgroundAndTint.pptx", SaveFormat.Pptx);
+                    // Remove outline
+                    overlayShape.LineFormat.FillFormat.FillType = Aspose.Slides.FillType.Solid;
+                    overlayShape.LineFormat.FillFormat.SolidFillColor.Color = Color.Transparent;
+
+                    pres.Save("OutputWithBackgroundAndTint.pptx", Aspose.Slides.Export.SaveFormat.Pptx);
                 }
             }
             catch (NotSupportedException)
             {
-                // Format not supported
                 Console.WriteLine("Error: The specified file format is not supported.");
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
-                // General exception handling
                 Console.WriteLine("An unexpected error occurred: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }
