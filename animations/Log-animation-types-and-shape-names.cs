@@ -1,29 +1,23 @@
 // -----------------------------------------------------------------------------
-// Example: Log animation types and shape names using C#
+// Example: Log animation types and shape names in a PowerPoint presentation
 //
 // Description:
-// Demonstrates how to load a PowerPoint presentation, iterate through each slide,
-// enumerate the main animation sequence, and log each effect's type together with
-// the name of its target shape. The example also shows how to save the presentation
-// after processing using Aspose.Slides for .NET. This pattern can be used to audit
-// or analyze animations in PPTX files.
-//
+// Demonstrates loading a PPTX file, iterating through each slide's main animation
+// sequence, and logging each effect's type together with the target shape's name.
+// If the input file does not exist, a sample presentation with an animation is
+// created. The presentation is saved after processing using Aspose.Slides for .NET.
+// 
 // Keywords:
-// C#, Aspose.Slides, PowerPoint, PPTX, Animation, EffectType, Shape, Logging,
-// Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, animation logging, effect type, shape name
 //
 // Use Cases:
 // - Audit animation effects and associated shapes in existing presentations.
-// - Build tools that generate reports on slide animations.
+// - Generate reports on slide animations for quality control.
 // - Validate animation sequences before publishing.
-// - Integrate animation analysis into .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
-using Aspose.Slides.Animation;
 
 namespace AnimationLogger
 {
@@ -31,54 +25,62 @@ namespace AnimationLogger
     {
         static void Main(string[] args)
         {
-            // Path to the input presentation
             string inputPath = "input.pptx";
-
-            // Verify that the input file exists
-            if (!File.Exists(inputPath))
-            {
-                Console.WriteLine("Input file not found: " + inputPath);
-                return;
-            }
+            string outputPath = "output.pptx";
 
             try
             {
-                // Load the presentation
-                Presentation presentation = new Presentation(inputPath);
-
-                // Iterate through all slides
-                foreach (ISlide slide in presentation.Slides)
+                // Ensure input file exists; if not, create a sample presentation with an animation.
+                if (!File.Exists(inputPath))
                 {
-                    // Get the main animation sequence of the slide
-                    ISequence mainSequence = slide.Timeline.MainSequence;
+                    Aspose.Slides.Presentation samplePresentation = new Aspose.Slides.Presentation();
+                    Aspose.Slides.ISlide sampleSlide = samplePresentation.Slides[0];
+                    Aspose.Slides.IShape sampleShape = sampleSlide.Shapes.AddAutoShape(
+                        Aspose.Slides.ShapeType.Rectangle, 100, 100, 200, 50, false);
+                    sampleShape.Name = "SampleRectangle";
 
-                    // Iterate through each effect in the main sequence
-                    foreach (IEffect effect in mainSequence)
+                    // Add a simple Fly animation to the shape.
+                    Aspose.Slides.Animation.ISequence mainSeq = sampleSlide.Timeline.MainSequence;
+                    mainSeq.AddEffect(sampleShape, Aspose.Slides.Animation.EffectType.Fly, Aspose.Slides.Animation.EffectSubtype.None, 0);
+
+                    samplePresentation.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    samplePresentation.Dispose();
+                }
+
+                // Load the presentation.
+                Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation(inputPath);
+
+                // Iterate through all slides.
+                foreach (Aspose.Slides.ISlide slide in presentation.Slides)
+                {
+                    Aspose.Slides.Animation.ISequence mainSequence = slide.Timeline.MainSequence;
+
+                    // Iterate through each effect in the main sequence.
+                    foreach (Aspose.Slides.Animation.IEffect effect in mainSequence)
                     {
-                        // Retrieve the effect type
-                        EffectType effectType = effect.Type;
+                        Aspose.Slides.Animation.EffectType effectType = effect.Type;
+                        Aspose.Slides.IShape targetShape = effect.TargetShape;
+                        string shapeName = (targetShape != null) ? targetShape.Name : "None";
 
-                        // Retrieve the target shape (if any) and its name
-                        IShape targetShape = effect.TargetShape;
-                        string shapeName = targetShape != null ? targetShape.Name : "None";
-
-                        // Log the effect type and associated shape name
-                        Console.WriteLine($"Slide {slide.SlideNumber}: Effect Type = {effectType}, Shape = {shapeName}");
+                        Console.WriteLine("Slide " + slide.SlideNumber + ": Effect Type = " + effectType + ", Shape = " + shapeName);
                     }
                 }
 
-                // Save the presentation before exiting
-                string outputPath = "output.pptx";
-                presentation.Save(outputPath, SaveFormat.Pptx);
+                // Save the presentation after processing.
+                presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
                 presentation.Dispose();
+
+                Environment.Exit(0);
             }
             catch (NotSupportedException)
             {
-                // Format not supported
+                Console.WriteLine("The file format is not supported.");
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }
