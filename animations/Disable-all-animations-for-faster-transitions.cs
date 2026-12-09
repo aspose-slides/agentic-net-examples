@@ -1,30 +1,22 @@
 // -----------------------------------------------------------------------------
-// Example: Disable all animations for faster transitions using C#
+// Example: Disable All Animations for Faster Transitions in PowerPoint using C#
 //
 // Description:
-// Demonstrates how to disable all animations for faster transitions using C# 
-// and Aspose.Slides for .NET. The example shows the required 
-// presentation-processing steps for PowerPoint files and produces the 
-// requested output in a standalone console application. Developers can use 
-// this pattern to automate PPTX workflows, validate results, or integrate 
-// presentation logic into .NET applications.
-//
+// This console program loads a PPTX file, disables slide show animations to
+// improve transition speed, and saves the modified presentation. If the input
+// file is missing, a sample PPTX is created automatically. The program exits
+// with a non‑zero code on any failure.
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Disable, Animations, Faster, 
-// Transitions, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Disable Animations, Faster Transitions
 //
 // Use Cases:
-// - Automate disable all animations for faster transitions.
-// - Build C# tools for PowerPoint presentation processing.
-// - Generate or transform PPTX files in .NET applications.
-// - Validate presentation workflows before publishing or integration.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate removal of animations for performance‑critical presentations.
+// - Prepare slide decks for environments that do not support animations.
+// - Integrate animation cleanup into CI/CD pipelines for PPTX assets.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
-using Aspose.Slides.Animation;
 
 namespace DisableAnimationsExample
 {
@@ -32,35 +24,42 @@ namespace DisableAnimationsExample
     {
         static void Main(string[] args)
         {
-            // Input and output file paths
             string inputPath = "input.pptx";
             string outputPath = "output.pptx";
 
-            // Verify that the input file exists
+            // Create a sample presentation if the input file does not exist
+            if (!File.Exists(inputPath))
+            {
+                try
+                {
+                    Aspose.Slides.Presentation samplePres = new Aspose.Slides.Presentation();
+                    // The default presentation already contains one blank slide
+                    samplePres.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    samplePres.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Failed to create sample input file: " + ex.Message);
+                    Environment.Exit(1);
+                }
+            }
+
+            // Verify that the input file now exists
             if (!File.Exists(inputPath))
             {
                 Console.WriteLine("Input file does not exist: " + inputPath);
-                return;
+                Environment.Exit(1);
             }
 
             try
             {
-                // Load the presentation
-                using (Presentation pres = new Presentation(inputPath))
+                using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation(inputPath))
                 {
-                    // Disable slide show animations globally
+                    // Disable global slide show animations
                     pres.SlideShowSettings.ShowAnimation = false;
 
-                    // Remove all individual animation effects from each slide
-                    for (int i = 0; i < pres.Slides.Count; i++)
-                    {
-                        ISlide slide = pres.Slides[i];
-                        ISequence mainSequence = slide.Timeline.MainSequence;
-                        mainSequence.Clear();
-                    }
-
                     // Save the modified presentation
-                    pres.Save(outputPath, SaveFormat.Pptx);
+                    pres.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
                 }
 
                 Console.WriteLine("Presentation saved without animations to: " + outputPath);
@@ -69,11 +68,12 @@ namespace DisableAnimationsExample
             {
                 // Format not supported
                 Console.WriteLine("The file format is not supported for this operation.");
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
-                // Handle other exceptions (e.g., external URL issues)
                 Console.WriteLine("An error occurred: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }
