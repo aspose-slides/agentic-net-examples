@@ -18,7 +18,7 @@
 // - Prepare PowerPoint files for web publishing with controlled DPI.
 // - Automate image optimization in batch processing of presentations.
 // - Integrate image compression into .NET applications handling PPTX files.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
