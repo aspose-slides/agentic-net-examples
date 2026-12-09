@@ -18,7 +18,7 @@
 // - Validate slide content before publishing.
 // - Automate diagnostics for PowerPoint presentations.
 // - Integrate slide analysis into .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
