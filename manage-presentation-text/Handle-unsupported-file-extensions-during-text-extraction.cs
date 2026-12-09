@@ -1,28 +1,24 @@
 // -----------------------------------------------------------------------------
-// Example: Handle unsupported file extensions during text extraction using C#
+// Example: Extract raw text from PowerPoint with unsupported format handling
 //
 // Description:
-// Demonstrates how to extract raw text from a PowerPoint presentation while
-// handling unsupported file extensions using Aspose.Slides for .NET. The
-// example validates the input file, extracts slide text, and catches specific
-// exceptions for unsupported PPT and PPTX formats.
-//
+// Demonstrates how to extract plain text from each slide of a PPTX or PPT file
+// using Aspose.Slides for .NET while validating the input file and handling
+// unsupported format exceptions. The program creates a sample presentation if
+// none exists, reads slide text, outputs it to the console, and saves the file.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Handle, Unsupported, File,
-// Extensions, Text Extraction, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, PPT, Aspose.Slides for .NET, text extraction, unsupported format handling
 //
 // Use Cases:
-// - Safely extract text from PPT/PPTX files with validation of supported formats.
-// - Build .NET tools that need to process presentation content while handling
-//   format compatibility issues.
-// - Automate text extraction workflows for reporting or indexing PowerPoint files.
-// - Integrate robust presentation handling into larger .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Indexing presentation content for search engines.
+// - Building tools that need robust text extraction from slides.
+// - Safely processing user-provided PPT/PPTX files with format validation.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
-using Aspose.Slides;
-using Aspose.Slides.Export;
+using System.Text;
 
 namespace AsposeSlidesExample
 {
@@ -30,53 +26,68 @@ namespace AsposeSlidesExample
     {
         static void Main(string[] args)
         {
-            // Determine the input file path (first argument or default)
             string inputPath = args.Length > 0 ? args[0] : "sample.pptx";
 
-            // Verify that the file exists
             if (!File.Exists(inputPath))
             {
-                Console.WriteLine("Error: File does not exist - " + inputPath);
-                return;
+                try
+                {
+                    using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation())
+                    {
+                        Aspose.Slides.ISlide slide = pres.Slides[0];
+                        Aspose.Slides.IAutoShape shape = (Aspose.Slides.IAutoShape)slide.Shapes.AddAutoShape(Aspose.Slides.ShapeType.Rectangle, 50, 50, 400, 100);
+                        shape.AddTextFrame("Sample slide text.");
+                        pres.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error creating sample file: " + ex.Message);
+                    Environment.Exit(1);
+                }
             }
 
             try
             {
-                // Extract raw text from the presentation using a valid arranging mode
-                IPresentationText presentationText = PresentationFactory.Instance.GetPresentationText(
-                    inputPath,
-                    TextExtractionArrangingMode.Unarranged);
-
-                // Output extracted text for each slide
-                ISlideText[] slides = presentationText.SlidesText;
-                for (int i = 0; i < slides.Length; i++)
+                using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation(inputPath))
                 {
-                    Console.WriteLine("Slide " + (i + 1) + " Text:");
-                    Console.WriteLine(slides[i].Text);
-                    Console.WriteLine("---------------------------");
-                }
+                    for (int i = 0; i < pres.Slides.Count; i++)
+                    {
+                        Aspose.Slides.ISlide slide = pres.Slides[i];
+                        StringBuilder slideText = new StringBuilder();
 
-                // Load the presentation and save it (required before exit)
-                using (Presentation presentation = new Presentation(inputPath))
-                {
-                    // Save the presentation back to the same file (or change the path as needed)
-                    presentation.Save(inputPath, SaveFormat.Pptx);
+                        foreach (Aspose.Slides.IShape shape in slide.Shapes)
+                        {
+                            Aspose.Slides.IAutoShape autoShape = shape as Aspose.Slides.IAutoShape;
+                            if (autoShape != null && autoShape.TextFrame != null)
+                            {
+                                slideText.AppendLine(autoShape.TextFrame.Text);
+                            }
+                        }
+
+                        Console.WriteLine("Slide " + (i + 1) + " Text:");
+                        Console.WriteLine(slideText.ToString());
+                        Console.WriteLine("---------------------------");
+                    }
+
+                    // Save presentation before exit (no modifications in this example)
+                    pres.Save(inputPath, Aspose.Slides.Export.SaveFormat.Pptx);
                 }
             }
-            catch (PptUnsupportedFormatException ex)
+            catch (Aspose.Slides.PptUnsupportedFormatException ex)
             {
-                // Handle unsupported PPT format
                 Console.WriteLine("Warning: Unsupported PPT format - " + ex.Message);
+                Environment.Exit(1);
             }
-            catch (PptxUnsupportedFormatException ex)
+            catch (Aspose.Slides.PptxUnsupportedFormatException ex)
             {
-                // Handle unsupported PPTX format
                 Console.WriteLine("Warning: Unsupported PPTX format - " + ex.Message);
+                Environment.Exit(1);
             }
             catch (Exception ex)
             {
-                // General exception handling
                 Console.WriteLine("Error: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }

@@ -30,14 +30,86 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 This category contains 102 standalone C# examples for Aspose.Slides for .NET. These examples help developers automate PowerPoint presentation workflows related to manage presentation text.
+These files are tested and verified with Aspose.Slides for .NET v26.12.0.
+
 These files are tested and verified with Aspose.Slides for .NET v26.11.0.
+
+
 
 These files are tested and verified with Aspose.Slides for .NET v26.10.0.
 
 
 
+
+
+
+
 These files are tested and verified with Aspose.Slides for .NET v26.9.0.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -101,6 +173,38 @@ These files are tested and verified with Aspose.Slides for .NET v26.9.0.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Automate repetitive presentation-processing tasks in .NET applications.
 
 
@@ -117,7 +221,39 @@ These files are tested and verified with Aspose.Slides for .NET v26.9.0.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Generate, inspect, transform, or validate PPTX files in server-side workflows.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -165,7 +301,71 @@ These files are tested and verified with Aspose.Slides for .NET v26.9.0.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Example Files
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -334,7 +534,55 @@ Total examples: 102
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - [Category instructions](./AGENTS.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -366,7 +614,39 @@ Total examples: 102
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - [Structured index](../index.json)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -390,7 +670,31 @@ Total examples: 102
 
 
 
+
+
+
+
+
+
+
+
 ## Developer FAQ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -422,7 +726,31 @@ These questions target common developer searches for Aspose.Slides for .NET `man
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I convert PowerPoint PPTX files to PDF, HTML, SVG, PNG, or JPEG in C#?
+
+
+
+
+
+
+
+
 
 
 
@@ -446,7 +774,31 @@ Use the conversion and export examples to load a `Presentation`, configure forma
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I add, clone, reorder, or remove PowerPoint slides in .NET?
+
+
+
+
+
+
+
+
 
 
 
@@ -470,7 +822,31 @@ Use slide management examples to work with `ISlide`, slide collections, layouts,
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I edit PowerPoint shapes, text, tables, or SmartArt in C#?
+
+
+
+
+
+
+
+
 
 
 
@@ -494,7 +870,31 @@ Use the shape, text, table, and SmartArt examples to locate shapes on a slide, c
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I use Aspose.Slides for .NET for manage presentation text in C#?
+
+
+
+
+
+
+
+
 
 
 
@@ -518,7 +918,31 @@ Use the `manage-presentation-text` examples to find standalone C# patterns for m
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Which manage presentation text examples are best for coding agents?
+
+
+
+
+
+
+
+
 
 
 
@@ -542,7 +966,31 @@ Start with the files listed in this directory and the category AGENTS.md. The st
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Are the manage-presentation-text examples standalone C# programs?
+
+
+
+
+
+
+
+
 
 
 
@@ -566,7 +1014,31 @@ Yes. The examples are generated as standalone console-style C# files and are int
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- SEO-FAQ:END -->
+
+
+
+
+
+
+
+
 
 
 
