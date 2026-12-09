@@ -18,7 +18,7 @@
 // - Generate sample PPTX files with 3‑D shapes for testing.
 // - Integrate PPTX material adjustments into .NET automation pipelines.
 // - Validate and transform existing presentations before publishing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
