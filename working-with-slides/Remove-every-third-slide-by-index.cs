@@ -14,7 +14,7 @@
 // - Clean up presentations by deleting periodic placeholder slides.
 // - Prepare slide decks for publishing by removing unwanted sections.
 // - Integrate slide filtering into batch processing pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
