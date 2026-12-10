@@ -14,7 +14,7 @@
 // - Convert PowerPoint presentations to high-resolution TIFF images.
 // - Automate batch export of slides for archival or printing.
 // - Integrate slide-to-image conversion into .NET tools or services.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
