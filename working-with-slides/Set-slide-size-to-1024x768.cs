@@ -14,7 +14,7 @@
 // - Adjust slide dimensions for custom display resolutions
 // - Prepare presentation for printing on specific paper size
 // - Standardize slide size across multiple presentations
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
