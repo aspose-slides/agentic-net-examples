@@ -13,7 +13,7 @@
 // - Reducing file size by eliminating orphaned slide masters after slide manipulation.
 // - Preparing presentations for distribution with only necessary resources.
 // - Automating cleanup of PPTX files in a batch processing pipeline.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
