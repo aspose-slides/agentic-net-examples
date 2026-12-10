@@ -14,7 +14,7 @@
 // - Retrieve a specific slide using its persistent ID.
 // - Add or modify custom tags on a slide for metadata tracking.
 // - Automate PPTX metadata updates in batch processing tools.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
