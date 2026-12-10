@@ -11,7 +11,7 @@
 // - Reuse a slide layout and its master in another presentation.
 // - Consolidate slides from multiple sources while preserving design.
 // - Automate PPTX transformations that require master slide duplication.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
