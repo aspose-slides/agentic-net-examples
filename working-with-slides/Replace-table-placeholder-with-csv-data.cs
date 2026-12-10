@@ -15,7 +15,7 @@
 // - Automate the replacement of table placeholders with CSV data in presentations.
 // - Build tools for generating or updating tables in PowerPoint files.
 // - Integrate CSV-driven content into PPTX slides within .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
