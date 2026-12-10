@@ -14,7 +14,7 @@
 // - Automate conversion of slide dimensions from inches to points.
 // - Generate PPTX files with custom slide sizes in .NET applications.
 // - Validate slide size settings before publishing presentations.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
