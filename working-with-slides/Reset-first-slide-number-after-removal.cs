@@ -15,7 +15,7 @@
 // - Remove an introductory slide and maintain proper slide numbers.
 // - Automate slide cleanup in batch PowerPoint processing.
 // - Ensure accurate slide numbering after dynamic slide deletions.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
