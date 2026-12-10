@@ -16,7 +16,7 @@
 // - Automated slide manipulation integrity check
 // - Batch processing of presentations while preserving slide identity
 // - Validation of slide IDs in custom slide management tools
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
