@@ -18,7 +18,7 @@
 // - Automate generation of PowerPoint files with specific chart layout
 //   configurations.
 // - Integrate chart layout adjustments into larger .NET presentation workflows.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
