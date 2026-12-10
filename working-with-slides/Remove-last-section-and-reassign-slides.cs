@@ -14,7 +14,7 @@
 // - Automate removal of the final section in a PPTX file.
 // - Update slide counts after section modifications.
 // - Integrate section management into .NET PowerPoint processing tools.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
