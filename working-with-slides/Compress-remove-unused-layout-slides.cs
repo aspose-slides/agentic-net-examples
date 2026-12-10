@@ -14,7 +14,7 @@
 // - Optimize large presentations before distribution.
 // - Automate cleanup of generated PPTX files in CI pipelines.
 // - Reduce file size for faster loading in PowerPoint viewers.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
