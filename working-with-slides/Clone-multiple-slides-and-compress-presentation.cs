@@ -14,7 +14,7 @@
 // - Automate duplication of slide decks for backup or distribution.
 // - Generate compressed archives of generated presentations.
 // - Integrate slide cloning and archiving into batch processing pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
