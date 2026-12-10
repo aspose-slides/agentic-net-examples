@@ -14,7 +14,7 @@
 // - Reorder slides programmatically in a PowerPoint file.
 // - Validate slide positions after manipulation.
 // - Build .NET tools for automated PPTX editing and quality checks.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
