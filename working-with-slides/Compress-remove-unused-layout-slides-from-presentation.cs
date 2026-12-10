@@ -15,7 +15,7 @@
 // - Reduce PPTX file size before distribution
 // - Optimize presentations in batch processing pipelines
 // - Clean up unused master and layout slides in generated presentations
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
