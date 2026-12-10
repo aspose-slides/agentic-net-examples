@@ -14,7 +14,7 @@
 // - Automate duplication of chart slides in presentation workflows.
 // - Build tools that modify PPTX files by cloning specific content.
 // - Validate slide structures after programmatic changes.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
