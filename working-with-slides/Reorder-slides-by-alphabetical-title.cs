@@ -14,7 +14,7 @@
 // - Automate slide ordering before publishing a deck.
 // - Integrate slide sorting into a .NET presentation processing pipeline.
 // - Generate consistently ordered presentations from dynamic content.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
