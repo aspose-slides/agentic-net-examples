@@ -14,7 +14,7 @@
 // - Transfer all slide masters from an existing template to a new presentation.
 // - Create a composite master library for reusable design assets.
 // - Automate preparation of presentations that require multiple master slides.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
