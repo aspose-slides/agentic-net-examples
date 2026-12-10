@@ -14,7 +14,7 @@
 // - Automate cleanup of presentations by removing unwanted slides.
 // - Build utilities that filter slides based on naming conventions.
 // - Preprocess PPTX files before distribution or further processing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
