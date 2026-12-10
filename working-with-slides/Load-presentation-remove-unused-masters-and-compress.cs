@@ -14,7 +14,7 @@
 // - Reduce size of PPTX files before distribution.
 // - Automate cleanup of presentations in CI/CD pipelines.
 // - Ensure large PPTX files are saved with ZIP64 to avoid archive limits.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
