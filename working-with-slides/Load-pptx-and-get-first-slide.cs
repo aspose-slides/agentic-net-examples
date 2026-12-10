@@ -14,7 +14,7 @@
 // - Automate slide transition addition to existing presentations.
 // - Build command‑line tools for PPTX batch processing.
 // - Integrate PowerPoint manipulation into .NET backend services.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
