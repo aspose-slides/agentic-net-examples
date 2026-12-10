@@ -15,7 +15,7 @@
 // - Copy a specific slide from one presentation to another while preserving layout.
 // - Ensure consistent slide dimensions across merged presentations.
 // - Automate PPTX processing for consistent rendering in .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
