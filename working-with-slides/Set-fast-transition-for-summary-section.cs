@@ -14,7 +14,7 @@
 // - Automating slide transition configuration for summary sections in presentations.
 // - Ensuring consistent fast transitions across multiple slides in batch processing.
 // - Integrating transition settings into .NET presentation generation workflows.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
