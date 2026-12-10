@@ -15,7 +15,7 @@
 // - Automate image insertion into predefined placeholders in slide templates.
 // - Generate presentations with dynamic content based on external image files.
 // - Build command‑line tools for batch processing of PowerPoint assets.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
