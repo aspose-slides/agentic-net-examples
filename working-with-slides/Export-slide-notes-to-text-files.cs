@@ -14,7 +14,7 @@
 // - Automate extraction of slide notes for documentation purposes.
 // - Generate per‑slide note files for translation or review workflows.
 // - Integrate slide note handling into larger .NET automation pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
