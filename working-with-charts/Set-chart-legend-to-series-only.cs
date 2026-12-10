@@ -18,7 +18,7 @@
 // - Build C# utilities for PowerPoint chart customization.
 // - Generate or modify PPTX files with specific legend configurations.
 // - Validate chart legend settings in presentation workflows.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
