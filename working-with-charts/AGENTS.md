@@ -14,7 +14,39 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 name: working-with-charts
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -46,7 +78,39 @@ description: C# examples for working-with-charts using Aspose.Slides for .NET
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 language: csharp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -78,6 +142,22 @@ framework: net10.0
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 parent: ../agents.md
 
 
@@ -94,7 +174,55 @@ parent: ../agents.md
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -158,7 +286,71 @@ parent: ../agents.md
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Persona
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -206,7 +398,55 @@ You are a C# developer specializing in PowerPoint processing using Aspose.Slides
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 working within the **working-with-charts** category.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -270,6 +510,38 @@ working within the **working-with-charts** category.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - This folder contains examples for **working-with-charts**
 
 
@@ -286,7 +558,55 @@ working within the **working-with-charts** category.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Files are standalone `.cs` examples stored directly in this folder.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -350,15 +670,47 @@ working within the **working-with-charts** category.
 
 
 
-Verified with version: 26.11.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Verified with version: 26.12.0
 Total files: 429
 
-- `using Aspose.Slides.Export;` (428/429 files)
+- `using Aspose.Slides.Export;` (423/429 files)
 - `using System;` (419/429 files)
-- `using Aspose.Slides;` (390/429 files)
-- `using Aspose.Slides.Charts;` (325/429 files)
-- `using System.IO;` (198/429 files)
-- `using System.Drawing;` (37/429 files)
+- `using Aspose.Slides;` (385/429 files)
+- `using Aspose.Slides.Charts;` (320/429 files)
+- `using System.IO;` (200/429 files)
+- `using System.Drawing;` (36/429 files)
 - `using Aspose.Slides.Animation;` (35/429 files)
 - `using System.Text.Json;` (8/429 files)
 - `using System.Collections.Generic;` (7/429 files)
@@ -369,6 +721,38 @@ Total files: 429
 - `using Aspose.Slides.SlideShow;` (1/429 files)
 
 ## Files in this folder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -864,9 +1248,73 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Total examples: 429
 
 ## Key API Surface
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -914,7 +1362,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Export`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -946,7 +1426,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Charts`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -978,7 +1490,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Export.SaveFormat.Pptx`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1010,7 +1554,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Charts.ChartType.ClusteredColumn`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1042,7 +1618,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Charts.IChartDataWorkbook`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1074,7 +1682,39 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Animation`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1106,6 +1746,22 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Charts.ChartType.Bubble`
 
 
@@ -1122,7 +1778,55 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - `Aspose.Slides.Charts.DataSourceType.DoubleLiterals`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1186,7 +1890,71 @@ Total files: 429
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Most examples follow a pattern similar to:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1234,7 +2002,39 @@ Most examples follow a pattern similar to:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 using (Presentation pres = new Presentation("input.pptx"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1266,7 +2066,39 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // operations
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1298,6 +2130,22 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 
@@ -1314,7 +2162,55 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1378,6 +2274,38 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Load presentations using `new Presentation("file.pptx")`.
 
 
@@ -1394,7 +2322,39 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - Modify slides through the `Slides` collection.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1442,7 +2402,55 @@ using (Presentation pres = new Presentation("input.pptx"))
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- AUTOGENERATED:START -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1474,7 +2482,39 @@ Updated: 2026-05-08
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- AUTOGENERATED:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1498,7 +2538,31 @@ Updated: 2026-05-08
 
 
 
+
+
+
+
+
+
+
+
 ## Developer FAQ for Coding Agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1530,7 +2594,31 @@ Use these Q&A entries when selecting examples from `working-with-charts` for use
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I create or edit PowerPoint charts in C# with Aspose.Slides?
+
+
+
+
+
+
+
+
 
 
 
@@ -1554,7 +2642,31 @@ Use chart examples to add chart shapes, access `Aspose.Slides.Charts.IChart`, up
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I add or inspect PowerPoint animations in C#?
+
+
+
+
+
+
+
+
 
 
 
@@ -1578,7 +2690,31 @@ Use animation examples to work with slide timelines, animation sequences, effect
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### How do I use Aspose.Slides for .NET for working with charts in C#?
+
+
+
+
+
+
+
+
 
 
 
@@ -1602,7 +2738,31 @@ Use the `working-with-charts` examples to find standalone C# patterns for workin
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Which working with charts examples are best for coding agents?
+
+
+
+
+
+
+
+
 
 
 
@@ -1626,7 +2786,31 @@ Start with the files listed in this directory and the category AGENTS.md. The st
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Are the working-with-charts examples standalone C# programs?
+
+
+
+
+
+
+
+
 
 
 
@@ -1650,7 +2834,31 @@ Yes. The examples are generated as standalone console-style C# files and are int
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- SEO-FAQ:END -->
+
+
+
+
+
+
+
+
 
 
 
