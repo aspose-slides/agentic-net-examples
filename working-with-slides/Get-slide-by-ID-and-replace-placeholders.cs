@@ -15,7 +15,7 @@
 // - Update specific slides in a presentation based on slide ID.
 // - Replace dynamic text placeholders (e.g., {{Name}}, {{Date}}) with runtime data.
 // - Automate generation of personalized PowerPoint files in .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

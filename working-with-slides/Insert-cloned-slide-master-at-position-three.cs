@@ -15,7 +15,7 @@
 // - Automate insertion of a cloned slide master at a specific position.
 // - Build .NET tools for PowerPoint presentation manipulation.
 // - Validate slide master workflows before publishing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

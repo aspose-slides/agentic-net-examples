@@ -14,7 +14,7 @@
 // - Automate extraction of slide master structures for documentation.
 // - Build tools that analyze PPTX files for compliance or reporting.
 // - Integrate slide master data into downstream .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

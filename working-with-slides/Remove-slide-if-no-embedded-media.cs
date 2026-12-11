@@ -14,7 +14,7 @@
 // - Clean up presentations by deleting slides without media.
 // - Validate PowerPoint files before publishing.
 // - Automate slide management in document processing pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

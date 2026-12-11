@@ -14,7 +14,7 @@
 // - Standardize master slide ordering across corporate templates.
 // - Build preprocessing tools that enforce master hierarchy before publishing.
 // - Automate migration of presentations to a new master slide structure.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

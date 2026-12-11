@@ -14,7 +14,7 @@
 // - Automate creation of customized presentations from a template slide.
 // - Generate personalized decks by cloning and retitling slides.
 // - Streamline slide reuse in batch PowerPoint processing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

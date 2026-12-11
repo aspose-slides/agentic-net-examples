@@ -15,7 +15,7 @@
 // - Detect duplicate or unchanged slides across different versions of a presentation.
 // - Produce visual comparison reports for review or QA.
 // - Automate creation of comparison decks for stakeholder presentations.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

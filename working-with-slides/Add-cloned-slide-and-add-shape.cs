@@ -13,7 +13,7 @@
 // - Duplicate a slide and enrich it with additional visual elements.
 // - Automate slide cloning in batch processing of presentations.
 // - Generate or transform PPTX files with custom shapes programmatically.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;

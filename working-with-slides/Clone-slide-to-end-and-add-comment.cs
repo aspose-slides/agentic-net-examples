@@ -14,7 +14,7 @@
 // - Automate duplication of a slide with annotation for review processes.
 // - Build utilities that programmatically add comments to specific slides.
 // - Prepare presentations for collaborative editing by inserting reviewer notes.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

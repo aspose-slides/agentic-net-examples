@@ -14,7 +14,7 @@
 // - Adjust slide dimensions of existing presentations while preserving layout.
 // - Build tools that need to re-size slides and automatically scale content.
 // - Automate batch processing of PPTX files to a uniform slide size.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

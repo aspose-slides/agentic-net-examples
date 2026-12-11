@@ -14,7 +14,7 @@
 // - Automate generation of slide thumbnails for documentation.
 // - Validate presentation content by visual inspection of first slide.
 // - Integrate slide preview generation into a larger .NET workflow.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

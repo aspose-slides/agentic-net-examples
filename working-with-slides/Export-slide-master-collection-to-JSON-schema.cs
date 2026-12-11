@@ -14,7 +14,7 @@
 // - Generate documentation of slide master structures for presentation standards.
 // - Build validation tools that check for required placeholders in master layouts.
 // - Integrate slide metadata extraction into CI pipelines for PPTX assets.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;

@@ -14,7 +14,7 @@
 // - Automate adding a background PNG to the first master slide of presentations.
 // - Build .NET tools for PowerPoint master slide customization.
 // - Generate or modify PPTX files programmatically in C# applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;

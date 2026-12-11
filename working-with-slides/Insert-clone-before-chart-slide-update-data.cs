@@ -14,7 +14,7 @@
 // - Automate cloning a chart slide and linking it to external data.
 // - Build tools for batch updating PowerPoint presentations with Excel sources.
 // - Validate presentation workflows that involve chart data externalization.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

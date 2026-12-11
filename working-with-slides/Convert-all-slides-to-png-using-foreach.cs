@@ -14,7 +14,7 @@
 // - Automate batch conversion of presentations to images for web thumbnails.
 // - Generate slide images for reporting or documentation pipelines.
 // - Integrate slide export functionality into .NET backend services.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

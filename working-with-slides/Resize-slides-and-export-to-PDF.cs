@@ -14,7 +14,7 @@
 // - Automate slide size standardization before publishing.
 // - Convert resized PowerPoint decks to PDF for distribution.
 // - Integrate slide resizing and PDF export into CI/CD pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;

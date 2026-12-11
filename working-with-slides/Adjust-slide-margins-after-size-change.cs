@@ -11,7 +11,7 @@
 // - Reformatting existing presentations to new page dimensions while keeping layout intact.
 // - Preparing slides for printing on different paper sizes without distorting content.
 // - Automating batch processing of presentations to standardize slide margins.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

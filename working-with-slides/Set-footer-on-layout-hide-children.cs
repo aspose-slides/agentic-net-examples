@@ -14,7 +14,7 @@
 // - Ensure a corporate footer appears only on master layouts but not on individual slides.
 // - Customize slide footers dynamically during automated report generation.
 // - Apply consistent footer settings across a presentation while allowing overrides.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

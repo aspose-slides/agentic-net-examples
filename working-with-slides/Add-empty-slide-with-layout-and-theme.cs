@@ -14,7 +14,7 @@
 // - Automate insertion of branded empty slides into existing presentations.
 // - Build .NET tools for PowerPoint processing with custom corporate themes.
 // - Ensure consistent branding across slide decks in batch operations.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;

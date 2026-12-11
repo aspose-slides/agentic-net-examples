@@ -15,7 +15,7 @@
 // - Automate merging slides from multiple presentations into a single deck.
 // - Add or modify slide notes programmatically.
 // - Integrate AI-powered translation into PowerPoint processing pipelines.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

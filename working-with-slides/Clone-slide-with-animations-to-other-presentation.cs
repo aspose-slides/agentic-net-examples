@@ -15,7 +15,7 @@
 // - Reusing a slide with its animation effects in multiple presentations.
 // - Automating slide duplication while preserving design templates.
 // - Building a library of animated slides for dynamic content generation.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 public class Program
 {

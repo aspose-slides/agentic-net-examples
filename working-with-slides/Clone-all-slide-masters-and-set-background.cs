@@ -14,7 +14,7 @@
 // - Create a template PPTX with consistent master backgrounds.
 // - Automate master slide customization across multiple presentations.
 // - Prepare presentation assets for branding or corporate styling.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

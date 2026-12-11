@@ -12,7 +12,7 @@
 // - Automate cloning of a slide and tracking it via a custom property.
 // - Build .NET tools for PowerPoint slide manipulation.
 // - Generate or transform PPTX files while preserving metadata.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

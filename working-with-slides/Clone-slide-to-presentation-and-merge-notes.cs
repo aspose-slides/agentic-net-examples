@@ -14,7 +14,7 @@
 // - Reuse template slides while consolidating speaker notes.
 // - Build utilities that combine notes from multiple presentations.
 // - Automate creation of training decks with aggregated notes.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

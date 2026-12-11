@@ -15,7 +15,7 @@
 // - Batch update slide transitions based on external configuration.
 // - Automate preparation of presentations for webinars or e‑learning.
 // - Integrate transition settings into CI/CD pipelines for slide decks.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

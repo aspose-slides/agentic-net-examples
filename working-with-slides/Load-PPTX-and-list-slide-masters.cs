@@ -14,7 +14,7 @@
 // - Retrieve and display master slide information from a PPTX file.
 // - Build tools that analyze or validate slide master structures.
 // - Automate reporting on presentation templates before further processing.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

@@ -14,7 +14,7 @@
 // - Automate updating template placeholders in generated presentations.
 // - Build command‑line tools for batch processing of PPTX files.
 // - Integrate slide‑level content customization into .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

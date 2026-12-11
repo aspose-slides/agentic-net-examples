@@ -14,7 +14,7 @@
 // - Programmatically generate slides with custom image backgrounds.
 // - Build .NET tools for creating branded PowerPoint decks.
 // - Automate slide creation with predefined styling.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

@@ -15,7 +15,7 @@
 // - Automate cloning a slide into a specific section of a presentation.
 // - Manage sections and customize slide numbering programmatically.
 // - Build .NET utilities for PowerPoint content manipulation.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

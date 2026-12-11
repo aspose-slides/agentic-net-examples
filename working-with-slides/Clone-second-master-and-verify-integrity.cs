@@ -15,7 +15,7 @@
 // - Automate cloning of a specific master slide for reuse in other presentations.
 // - Build validation tools to ensure master slide integrity after cloning.
 // - Generate or transform PPTX files programmatically in .NET applications.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;

@@ -15,7 +15,7 @@
 // - Duplicate a template slide into a new presentation while keeping its design.
 // - Programmatically generate presentations based on an existing slide master.
 // - Ensure consistent slide numbering when copying slides across presentations.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 public class Program
 {

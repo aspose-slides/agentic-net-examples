@@ -14,7 +14,7 @@
 // - Adjust slide dimensions for widescreen presentations
 // - Prepare slides for video export
 // - Standardize slide size across multiple decks
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
 using System.IO;
