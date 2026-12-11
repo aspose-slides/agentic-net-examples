@@ -1,32 +1,25 @@
 // -----------------------------------------------------------------------------
-// Example: Create doughnut chart with total label using C#
-//
+// Example: Create Doughnut Chart with Central Total Label using C#
+// 
 // Description:
-// Demonstrates how to create a doughnut chart with a total label using C# and 
-// Aspose.Slides for .NET. The example shows the required 
-// presentation-processing steps for PowerPoint files and produces the 
-// requested output in a standalone console application. Developers can use 
-// this pattern to automate PPTX workflows, validate results, or integrate 
-// presentation logic into .NET applications.
-//
+// Demonstrates how to generate a PowerPoint presentation containing a doughnut
+// chart with a total value displayed at the center. Uses Aspose.Slides for .NET
+// to build the chart, populate data, and add a centered label. The resulting
+// PPTX file can be opened in PowerPoint.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Doughnut, Chart, Total Label, 
-// Presentation Processing, Office Automation
-//
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Doughnut Chart, Total Label, Chart Automation
+// 
 // Use Cases:
-// - Automate creation of doughnut charts with a central total label.
-// - Build C# tools for PowerPoint presentation processing.
-// - Generate or transform PPTX files in .NET applications.
-// - Validate presentation workflows before publishing or integration.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate creation of financial or statistical doughnut charts with summary totals.
+// - Integrate chart generation into reporting tools or batch processing pipelines.
+// - Produce presentation assets programmatically without manual PowerPoint editing.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
-
 using System;
-using Aspose.Slides;
-using Aspose.Slides.Charts;
-using Aspose.Slides.Export;
+using System.IO;
 
-namespace DoughnutChartExample
+namespace DoughnutChartWithTotal
 {
     class Program
     {
@@ -35,40 +28,46 @@ namespace DoughnutChartExample
             try
             {
                 // Create a new presentation
-                using (Aspose.Slides.Presentation pres = new Aspose.Slides.Presentation())
+                using (Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation())
                 {
                     // Access the first slide
-                    Aspose.Slides.ISlide slide = pres.Slides[0];
+                    Aspose.Slides.ISlide slide = presentation.Slides[0];
 
                     // Add a doughnut chart
                     Aspose.Slides.Charts.IChart chart = slide.Shapes.AddChart(
                         Aspose.Slides.Charts.ChartType.Doughnut,
                         50f, 50f, 500f, 400f);
 
-                    // Clear default series and categories
+                    // Remove default series and categories
                     chart.ChartData.Series.Clear();
                     chart.ChartData.Categories.Clear();
 
                     // Get the chart data workbook
                     Aspose.Slides.Charts.IChartDataWorkbook workbook = chart.ChartData.ChartDataWorkbook;
-                    int defaultWorksheetIndex = 0;
+                    int worksheetIndex = 0;
 
                     // Define categories and values
                     string[] categories = new string[] { "Category A", "Category B", "Category C" };
                     double[] values = new double[] { 30.0, 50.0, 20.0 };
 
-                    // Add a single series for the doughnut chart
-                    Aspose.Slides.Charts.IChartSeries series = chart.ChartData.Series.Add(
-                        workbook.GetCell(defaultWorksheetIndex, 0, 1, "Series 1"),
-                        Aspose.Slides.Charts.ChartType.Doughnut);
-
-                    // Populate categories and data points
+                    // Add categories to the chart
                     for (int i = 0; i < categories.Length; i++)
                     {
                         chart.ChartData.Categories.Add(
-                            workbook.GetCell(defaultWorksheetIndex, i + 1, 0, categories[i]));
+                            workbook.GetCell(worksheetIndex, i + 1, 0, categories[i]));
+                    }
 
-                        series.DataPoints.AddDataPointForDoughnutSeries(values[i]);
+                    // Add a series for the doughnut chart
+                    Aspose.Slides.Charts.IChartSeries series = chart.ChartData.Series.Add(
+                        workbook.GetCell(worksheetIndex, 0, 1, "Series 1"),
+                        Aspose.Slides.Charts.ChartType.Doughnut);
+
+                    // Populate series data points using workbook cells
+                    for (int i = 0; i < values.Length; i++)
+                    {
+                        Aspose.Slides.Charts.IChartDataCell valueCell = workbook.GetCell(
+                            worksheetIndex, i + 1, 1, values[i]);
+                        series.DataPoints.AddDataPointForDoughnutSeries(valueCell);
                     }
 
                     // Show percentage values on the doughnut slices
@@ -94,13 +93,14 @@ namespace DoughnutChartExample
                     textFrame.TextFrameFormat.CenterText = Aspose.Slides.NullableBool.True;
 
                     // Save the presentation
-                    pres.Save("DoughnutChartWithTotal.pptx", Aspose.Slides.Export.SaveFormat.Pptx);
+                    string outputPath = "DoughnutChartWithTotal.pptx";
+                    presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
                 }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
-                // Handle any unexpected errors (e.g., unsupported format)
                 Console.WriteLine("Error: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }

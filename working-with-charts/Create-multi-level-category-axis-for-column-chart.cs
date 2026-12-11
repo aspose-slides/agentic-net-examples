@@ -1,29 +1,22 @@
 // -----------------------------------------------------------------------------
-// Example: Create multi level category axis for column chart using C#
+// Example: Create Multi-Level Category Axis Column Chart
 //
 // Description:
-// Demonstrates how to create a column chart with a multi‑level category axis
-// (region → country) using C# and Aspose.Slides for .NET. The example builds a
-// presentation from scratch, adds a clustered column chart, defines hierarchical
-// categories, populates a data series, and saves the result as a PPTX file.
-// This pattern can be used to automate chart creation, customize axis grouping,
-// or integrate advanced charting into .NET applications.
-//
+// Demonstrates how to generate a PowerPoint presentation with a clustered column
+// chart that uses a two-level category axis (Region → Country). The program
+// builds the presentation from scratch, defines hierarchical categories, adds
+// a data series, and saves the result as a PPTX file using Aspose.Slides for .NET.
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Multi, Level, Category, Axis,
-// Chart, Presentation Processing, Office Automation
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, multi-level category axis, column chart
 //
 // Use Cases:
-// - Automate creation of column charts with hierarchical categories.
-// - Build C# tools for PowerPoint presentation generation and manipulation.
-// - Generate or transform PPTX files with custom chart axes in .NET applications.
-// - Validate chart configurations before publishing or integration.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate creation of PowerPoint charts with hierarchical categories.
+// - Build reporting tools that require grouped axis labels.
+// - Integrate advanced charting into .NET applications for business analytics.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 using System;
-using Aspose.Slides;
-using Aspose.Slides.Charts;
-using Aspose.Slides.Export;
+using System.IO;
 
 class Program
 {
@@ -33,58 +26,66 @@ class Program
 
         try
         {
-            Presentation pres = new Presentation();
-            // Add a clustered column chart
-            IChart chart = pres.Slides[0].Shapes.AddChart(ChartType.ClusteredColumn, 50, 50, 500, 400);
-            // Clear default data
+            Aspose.Slides.Presentation presentation = new Aspose.Slides.Presentation();
+
+            // Add a clustered column chart to the first slide
+            Aspose.Slides.Charts.IChart chart = presentation.Slides[0].Shapes.AddChart(
+                Aspose.Slides.Charts.ChartType.ClusteredColumn, 50, 50, 500, 400);
+
+            // Clear default chart data
             chart.ChartData.Series.Clear();
             chart.ChartData.Categories.Clear();
 
-            IChartDataWorkbook workbook = chart.ChartData.ChartDataWorkbook;
-            int defaultWorksheetIndex = 0;
+            Aspose.Slides.Charts.IChartDataWorkbook workbook = chart.ChartData.ChartDataWorkbook;
+            int worksheetIndex = 0;
 
             // Add multi-level categories (Region -> Country)
-            IChartCategory category;
+            Aspose.Slides.Charts.IChartCategory category;
 
             // North America -> USA
-            category = chart.ChartData.Categories.Add(workbook.GetCell(defaultWorksheetIndex, "A2", "North America"));
+            category = chart.ChartData.Categories.Add(
+                workbook.GetCell(worksheetIndex, "B2", "USA"));
             category.GroupingLevels.SetGroupingItem(0, "North America");
             category.GroupingLevels.SetGroupingItem(1, "USA");
 
             // North America -> Canada
-            category = chart.ChartData.Categories.Add(workbook.GetCell(defaultWorksheetIndex, "A3", "North America"));
+            category = chart.ChartData.Categories.Add(
+                workbook.GetCell(worksheetIndex, "B3", "Canada"));
             category.GroupingLevels.SetGroupingItem(0, "North America");
             category.GroupingLevels.SetGroupingItem(1, "Canada");
 
             // Europe -> Germany
-            category = chart.ChartData.Categories.Add(workbook.GetCell(defaultWorksheetIndex, "A4", "Europe"));
+            category = chart.ChartData.Categories.Add(
+                workbook.GetCell(worksheetIndex, "B4", "Germany"));
             category.GroupingLevels.SetGroupingItem(0, "Europe");
             category.GroupingLevels.SetGroupingItem(1, "Germany");
 
             // Europe -> France
-            category = chart.ChartData.Categories.Add(workbook.GetCell(defaultWorksheetIndex, "A5", "Europe"));
+            category = chart.ChartData.Categories.Add(
+                workbook.GetCell(worksheetIndex, "B5", "France"));
             category.GroupingLevels.SetGroupingItem(0, "Europe");
             category.GroupingLevels.SetGroupingItem(1, "France");
 
             // Add a series with data points
-            IChartSeries series = chart.ChartData.Series.Add(workbook.GetCell(defaultWorksheetIndex, "B1", "Sales"), ChartType.ClusteredColumn);
-            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(defaultWorksheetIndex, "B2", 5000));
-            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(defaultWorksheetIndex, "B3", 3000));
-            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(defaultWorksheetIndex, "B4", 4000));
-            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(defaultWorksheetIndex, "B5", 3500));
+            Aspose.Slides.Charts.IChartSeries series = chart.ChartData.Series.Add(
+                workbook.GetCell(worksheetIndex, "A1", "Sales"), Aspose.Slides.Charts.ChartType.ClusteredColumn);
+            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(worksheetIndex, "A2", 5000));
+            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(worksheetIndex, "A3", 3000));
+            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(worksheetIndex, "A4", 4000));
+            series.DataPoints.AddDataPointForBarSeries(workbook.GetCell(worksheetIndex, "A5", 3500));
 
             // Save the presentation
-            pres.Save(outputPath, SaveFormat.Pptx);
+            presentation.Save(outputPath, Aspose.Slides.Export.SaveFormat.Pptx);
         }
-        catch (System.IO.FileNotFoundException ex)
+        catch (FileNotFoundException ex)
         {
-            // Handle missing input files
             Console.WriteLine("File not found: " + ex.Message);
+            Environment.Exit(1);
         }
         catch (Exception ex)
         {
-            // Handle unsupported format or other errors
             Console.WriteLine("Error: " + ex.Message);
+            Environment.Exit(1);
         }
     }
 }

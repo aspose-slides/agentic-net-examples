@@ -1,29 +1,24 @@
 // -----------------------------------------------------------------------------
-// Example: Add callout with custom fill to scatter using C#
-//
+// Example: Add Callout with Custom Fill to Scatter Chart using C#
+// 
 // Description:
-// Demonstrates how to add a callout with a custom fill to a scatter chart using
-// C# and Aspose.Slides for .NET. The example creates a presentation, inserts a
-// scatter chart, adds data points, enables callouts for data labels, and applies
-// custom fill and line colors to a specific outlier point's callout.
-//
+// Demonstrates how to create a PowerPoint presentation, insert a scatter chart
+// with markers, add data points via workbook cells, enable callout data labels,
+// and apply a custom solid fill and line color to a specific outlier point's
+// callout using Aspose.Slides for .NET.
+// 
 // Keywords:
-// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Callout, Custom Fill, Scatter Chart,
-// Presentation Processing, Office Automation
-//
+// C#, PowerPoint, PPTX, Aspose.Slides for .NET, Callout, Custom Fill, Scatter Chart
+// 
 // Use Cases:
-// - Automate adding callouts with custom styling to scatter charts.
-// - Build C# utilities for PowerPoint presentation manipulation.
-// - Generate or modify PPTX files with customized chart annotations.
-// - Validate chart appearance programmatically before distribution.
-// Tested and Verified with Aspose.Slides for .NET v26.11.0.
+// - Automate adding styled callouts to scatter charts in presentations.
+// - Generate PPTX reports with highlighted outlier data points.
+// - Customize chart annotations programmatically for business analytics.
+// Tested and Verified with Aspose.Slides for .NET v26.12.0.
 // -----------------------------------------------------------------------------
 
 using System;
 using System.Drawing;
-using Aspose.Slides;
-using Aspose.Slides.Charts;
-using Aspose.Slides.Export;
 
 namespace AddCalloutToScatterChart
 {
@@ -57,14 +52,22 @@ namespace AddCalloutToScatterChart
                         workbook.GetCell(defaultWorksheetIndex, 0, 1, "Series 1"),
                         chart.Type);
 
-                    // Add data points (X, Y)
-                    series.DataPoints.AddDataPointForScatterSeries(1.0, 2.0);
-                    series.DataPoints.AddDataPointForScatterSeries(2.0, 3.0);
+                    // Add data points (X, Y) using workbook cells
+                    Aspose.Slides.Charts.IChartDataCell xCell1 = workbook.GetCell(defaultWorksheetIndex, 1, 0, 1.0);
+                    Aspose.Slides.Charts.IChartDataCell yCell1 = workbook.GetCell(defaultWorksheetIndex, 1, 1, 2.0);
+                    series.DataPoints.AddDataPointForScatterSeries(xCell1, yCell1);
+
+                    Aspose.Slides.Charts.IChartDataCell xCell2 = workbook.GetCell(defaultWorksheetIndex, 2, 0, 2.0);
+                    Aspose.Slides.Charts.IChartDataCell yCell2 = workbook.GetCell(defaultWorksheetIndex, 2, 1, 3.0);
+                    series.DataPoints.AddDataPointForScatterSeries(xCell2, yCell2);
+
                     // Outlier point
-                    series.DataPoints.AddDataPointForScatterSeries(5.0, 8.0);
+                    Aspose.Slides.Charts.IChartDataCell xCell3 = workbook.GetCell(defaultWorksheetIndex, 3, 0, 5.0);
+                    Aspose.Slides.Charts.IChartDataCell yCell3 = workbook.GetCell(defaultWorksheetIndex, 3, 1, 8.0);
+                    series.DataPoints.AddDataPointForScatterSeries(xCell3, yCell3);
 
                     // Enable callouts for data labels in the series
-                    chart.ChartData.Series[0].Labels.DefaultDataLabelFormat.ShowLabelAsDataCallout = true;
+                    series.Labels.DefaultDataLabelFormat.ShowLabelAsDataCallout = true;
 
                     // Customize the outlier point's callout appearance
                     Aspose.Slides.Charts.IChartDataPoint outlierPoint = series.DataPoints[2];
@@ -79,9 +82,9 @@ namespace AddCalloutToScatterChart
             }
             catch (Exception ex)
             {
-                // Handle unsupported format or other errors
-                // Format not supported or other exception: ex.Message
+                // Output error message and exit with non-zero code
                 Console.WriteLine("Error: " + ex.Message);
+                Environment.Exit(1);
             }
         }
     }
