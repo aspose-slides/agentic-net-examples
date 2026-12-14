@@ -2,11 +2,11 @@
   "product": "Aspose.Slides",
   "platform": "net",
   "framework": "net10.0",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "package_version": "AUTO",
   "total_examples": 2154,
   "total_categories": 20,
-  "last_updated": "2026-11-16",
+  "last_updated": "2026-12-14",
   "categories": [
     {
       "name": "3d-presentations",
@@ -49,7 +49,8 @@
         "Aspose.Slides",
         "System.Drawing",
         "Aspose.Slides.Animation",
-        "Aspose.Slides.DOM.Ole"
+        "Aspose.Slides.DOM.Ole",
+        "System.Drawing.Imaging"
       ],
       "key_apis": [
         "Aspose.Slides",
@@ -1312,8 +1313,8 @@
       ],
       "required_namespaces": [
         "System",
-        "Aspose.Slides.Export",
         "System.IO",
+        "Aspose.Slides.Export",
         "Aspose.Slides",
         "System.Collections.Generic",
         "Aspose.Slides.Effects",
@@ -1326,6 +1327,7 @@
         "System.Reflection",
         "Aspose.Slides.Util",
         "System.Net.Http",
+        "System.Drawing.Imaging",
         "Aspose.Slides.DOM.Ole",
         "System.Text.Json"
       ],
@@ -1664,8 +1666,8 @@
       ],
       "required_namespaces": [
         "System",
-        "Aspose.Slides.Export",
         "System.IO",
+        "Aspose.Slides.Export",
         "Aspose.Slides",
         "Aspose.Slides.Ink",
         "System.Drawing",
